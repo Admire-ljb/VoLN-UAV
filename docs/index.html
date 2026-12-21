@@ -273,45 +273,86 @@
 
     .method-summary strong { color: #303030; }
 
-    .table-wrap {
-      overflow-x: auto;
-      max-width: 1080px;
-      margin: 0 auto;
-    }
+    .abstract-text + .abstract-text { margin-top: 14px; }
+    .abstract-text a { overflow-wrap: anywhere; }
 
+    #results .container-wide { max-width: 1040px; }
+    .comparison { margin: 0 auto 32px; max-width: 880px; }
+    .comparison img { width: 100%; height: auto; }
+    .results-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+    .results-heading h3 { font-size: 20px; margin: 0; }
+    .results-heading a { font-size: 14px; font-weight: 600; }
+    .results-key, .result-detail p, .table-note {
+      font-size: 14px;
+      color: #505050;
+      line-height: 1.55;
+      margin: 6px 0 16px;
+    }
+    .table-wrap { overflow-x: auto; }
+    .table-wrap:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 3px;
+    }
     table {
       width: 100%;
-      min-width: 880px;
-      border-collapse: collapse;
-      color: #404040;
+      border-collapse: separate;
+      border-spacing: 0;
       font-size: 14px;
-    }
-
-    th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #dddddd;
-      text-align: left;
-      white-space: nowrap;
-    }
-
-    thead th {
-      border-top: 2px solid #333;
-      border-bottom: 1px solid #777;
-      color: #222;
+      font-variant-numeric: tabular-nums;
       background: #fff;
-      font-weight: 700;
     }
-
-    tbody tr:last-child td { border-bottom: 2px solid #333; }
-    tbody tr.ours td { font-weight: 700; }
-    tbody tr.ours td:first-child { color: #b22035; }
-
-    .table-note {
-      max-width: 1080px;
-      margin: 9px auto 0;
-      color: #6b6b6b;
-      font-size: 13px;
+    th, td {
+      padding: 10px 11px;
+      text-align: right;
+      white-space: nowrap;
+      border-bottom: 1px solid #dedede;
+    }
+    thead th {
+      color: #292929;
+      border-top: 2px solid #333;
+      border-bottom-color: #999;
+    }
+    tr > :first-child {
+      position: sticky;
+      left: 0;
       text-align: left;
+      background: #fff;
+      box-shadow: 1px 0 var(--rule);
+    }
+    tbody th { font-weight: 500; }
+    tbody tr:last-child > * { border-bottom: 2px solid #333; }
+    tbody tr.ours > * { background: #fff3f4; font-weight: 700; }
+    tbody tr.ours th { color: #a21d30; }
+    .table-note { margin: 12px 0 22px; color: #606060; }
+    .result-detail { border-top: 1px solid #dadada; }
+    .result-detail:last-child { border-bottom: 1px solid #dadada; }
+    .result-detail summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 2px;
+      list-style: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .result-detail summary::-webkit-details-marker { display: none; }
+    .result-detail summary::after { content: "+"; color: var(--accent); font-size: 20px; line-height: 1; }
+    .result-detail[open] summary::after { content: "−"; }
+    .result-detail summary:hover { color: var(--accent); }
+    .result-detail .table-wrap { margin-bottom: 24px; }
+    @media (max-width: 720px) {
+      th, td { font-size: 13px; padding: 9px 8px; }
+      tr > :first-child { max-width: 120px; white-space: normal; }
+      .result-detail summary { font-size: 15px; }
+      .results-key, .result-detail p, .table-note { font-size: 13px; }
+      .table-wrap { scrollbar-width: thin; }
+      .results-key::after { content: " Scroll horizontally for all metrics."; }
     }
 
     .videos {
@@ -453,14 +494,15 @@
         <a class="publication-link" href="https://github.com/Admire-ljb/VoLN-UAV">Code</a>
         <a class="publication-link" href="https://huggingface.co/datasets/Louj/VoLN-UAV-dataset">Dataset</a>
         <a class="publication-link" href="https://huggingface.co/datasets/Louj/VoLN-UAV-ENV">Environments</a>
+        <a class="publication-link" href="#results">Results</a>
         <a class="publication-link" href="#demonstrations">Demo</a>
       </div>
 
       <figure class="teaser">
-        <img src="assets/paper/fig1_teaser.png" alt="Comparison between conventional language-guided VLN and the vision-only VoLN setting">
+        <img src="assets/iclr2027/interaction.png" alt="An agent uses onboard RGB, proprioception and three goal views to navigate an urban scene">
         <figcaption class="teaser-caption">
-          <strong>VoLN replaces privileged language and route priors with visual evidence.</strong>
-          The goal is specified by terminal views, while route intent must be recovered from in-scene semantic beacons, egocentric observations, and onboard sensing.
+          <strong>How does a UAV navigate when its destination is out of sight?</strong>
+          Three images specify the goal. The agent must find and interpret visual cues along the route using its own camera and motion history.
         </figcaption>
       </figure>
     </div>
@@ -470,17 +512,17 @@
     <section class="section soft" id="abstract">
       <div class="container">
         <h2 class="section-title">Abstract</h2>
-        <p class="section-lead">This page summarizes the <a href="https://arxiv.org/abs/2607.21400">arXiv preprint</a>. See the <a href="https://openreview.net/forum?id=zExAi2JK6f">ICLR 2027 paper</a> for the revised method and results.</p>
-        <p class="abstract-text">
-          Vision-and-Language Navigation (VLN) enables embodied agents to follow natural-language instructions. However, route-level instructions commonly encode spatial priors, such as orientation, distance, and layout, that are not explicitly available from onboard sensing at deployment in open, GPS-denied environments. Benchmark performance under such interfaces therefore jointly reflects visual navigation ability and the use of instruction-derived route structure, making perception-driven navigation difficult to isolate. To separate these factors, we propose Vision-Only Long-Horizon Navigation (VoLN), a task formulation in which goal views specify the destination and route-relevant guidance is presented as locally observable in-scene semantic beacons. During execution, the interface provides no externally supplied episode-level text, global maps, GPS, or shortest-path information. We instantiate VoLN for aerial navigation and introduce VoLN-UAV, a benchmark that combines long-horizon goal-directed flight, continuous 3D motion, large viewpoint changes, and context-dependent beacon selection. As an initial method, VoLN-MLLM aligns self-supervised visual features with a structured semantic space and predicts short-horizon waypoint segments from observation history, goal views, retrieved visual-semantic tokens, and proprioception. On Test-Unseen, it achieves success rates of 7.4%, 4.5%, and 1.8% on Easy, Normal, and Hard episodes, respectively. These results provide an initial evaluation of VoLN and reveal substantial remaining challenges in long-horizon evidence integration, cross-view goal matching, and closed-loop stability.
-        </p>
+        <p class="abstract-text">Vision-and-Language Navigation (VLN) provides route-level guidance through language instructions, but preparing such instructions typically requires prior knowledge of the environment and intended route. Image-goal navigation specifies destinations without route descriptions; however, in long-range outdoor UAV navigation, the target may remain outside the current field of view for much of the flight. Agents must therefore make successive navigation decisions without explicit route instructions or direct visual access to the destination. This motivates acquiring guidance from visual cues encountered along the way.</p>
+        <p class="abstract-text">We propose Vision-Only Long-Horizon Navigation (VoLN), a paradigm that retains image-based goal specification while requiring agents to discover, interpret, and integrate scene-embedded semantic beacons for long-horizon navigation. We instantiate VoLN through VoLN-UAV, a benchmark comprising 7,210 episodes across 17 simulated environments, with continuous 3D navigation, substantial viewpoint variation, and held-out environment evaluation. Active beacons provide local route guidance, while passive beacons introduce competing cues.</p>
+        <p class="abstract-text">We further present VoLN-MLLM, a reference method that separates waypoint planning from visual target confirmation. Visual–semantic alignment supports a Vicuna-based planner that predicts 3D waypoints from recent observations, retrieved concepts, and body-frame motion states. A separate target-confirmation branch uses target regions extracted from goal images as visual prompts to terminate the episode upon target detection.</p>
+        <p class="abstract-text">On Test-Unseen, VoLN-MLLM achieves success rates of 16.4%, 14.1%, and 11.5% on Easy, Normal, and Hard episodes, respectively. These results highlight the remaining challenges in effectively integrating observation history and achieving reliable long-horizon navigation. Code is available at <a href="https://github.com/Admire-ljb/VoLN-UAV">https://github.com/Admire-ljb/VoLN-UAV</a>.</p>
       </div>
     </section>
 
     <section class="section" id="benchmark">
       <div class="container-wide">
         <h2 class="section-title">VoLN-UAV Benchmark</h2>
-        <p class="section-lead">A scene-disjoint benchmark for long-horizon UAV navigation across diverse natural and built environments.</p>
+        <p class="section-lead">Training uses 12 of the 17 simulated environments. Validation-Seen uses new routes in five of those environments, and Test-Unseen uses five held-out environments.</p>
 
         <div class="benchmark-stats" aria-label="Dataset statistics">
           <div class="benchmark-stat"><strong>7,210</strong>Episodes</div>
@@ -490,108 +532,171 @@
         </div>
 
         <figure class="figure medium">
-          <img src="assets/paper/fig3_environments.png" alt="Representative natural and built environments in VoLN-UAV">
+          <img src="assets/iclr2027/environments.png" alt="Representative natural and built environments in VoLN-UAV">
           <figcaption class="caption"><strong>Environment coverage.</strong> Representative scenes include desert, forest, mountain, urban canyon, night urban, campus, tunnel, industrial corridor, and open-site conditions.</figcaption>
         </figure>
 
         <figure class="figure wide">
-          <img src="assets/paper/fig4_dataset_pipeline.png" alt="VoLN-UAV trajectory collection, beacon augmentation, annotation, and data split pipeline">
+          <img src="assets/iclr2027/benchmark.png" alt="VoLN-UAV trajectory collection, beacon augmentation, annotation, and data split pipeline">
           <figcaption class="caption"><strong>Dataset construction.</strong> Preset and operator-collected trajectories are augmented with route-aware beacons, synchronized step-level annotations, and scene-source splits for unseen-environment evaluation.</figcaption>
         </figure>
 
-        <p class="difficulty"><strong>Difficulty:</strong> Easy &lt; 300 m · Normal 300–450 m · Hard ≥ 450 m, measured by reference path length.</p>
+        <p class="difficulty"><strong>Reference route length</strong> · Easy &lt; 300 m · Normal 300 m to &lt; 450 m · Hard ≥ 450 m</p>
       </div>
     </section>
 
     <section class="section" id="method">
       <div class="container-wide">
         <h2 class="section-title">VoLN-MLLM</h2>
-        <p class="section-lead">Visual-semantic alignment followed by closed-loop trajectory planning.</p>
-
+        <p class="section-lead">A waypoint planner guides the UAV. A separate visual detector checks when it has reached the target.</p>
         <figure class="figure wide">
-          <img src="assets/paper/fig5_method_framework.png" alt="The two-stage VoLN-MLLM method framework">
-          <figcaption class="caption"><strong>Method overview.</strong> Phase I maps frozen DINOv3 features into the CLIP image-embedding space through a lightweight adapter. Phase II retrieves visual-semantic tokens and predicts an executable local waypoint sequence from the aligned observation, terminal goal views, and proprioception.</figcaption>
+          <img loading="lazy" src="assets/iclr2027/method.png" alt="DINOv3 and CLIP alignment, waypoint planning with Vicuna, and a separate target-confirmation branch">
+          <figcaption class="caption"><strong>Waypoint planning.</strong> A learned adapter aligns frozen DINOv3 features with CLIP image embeddings. For each observation, the model retrieves the closest of 64 semantic descriptors. A LoRA-adapted Vicuna-7B-v1.5 planner uses eight observations, semantic cues and body-frame motion states to predict eight 3D waypoints.</figcaption>
         </figure>
-
-        <p class="method-summary">
-          <strong>Implementation.</strong> VoLN-MLLM uses a frozen DINOv3 ViT-B/16 visual backbone and a frozen Vicuna-7B-v1.5 planner. Top-8 category tokens are retrieved from the fixed semantic bank, rank-16 LoRA modules adapt Vicuna's attention and feed-forward projections, and learned heads output eight 3D waypoints plus a stop signal.
-        </p>
+        <p class="method-summary"><strong>Target confirmation.</strong> A frozen YOLOE detector uses visual prompts from three goal views to check the onboard image every two seconds. A positive detection interrupts the current plan. Success requires correct confirmation and termination within 40 m of the target center before the budget of 128 planning decisions runs out.</p>
       </div>
     </section>
 
     <section class="section soft" id="results">
       <div class="container-wide">
         <h2 class="section-title">Benchmark Results</h2>
-        <p class="section-lead">Test-Unseen performance under the unified visual-goal observation and waypoint-action protocol.</p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Method</th>
-                <th>NE (m) ↓</th>
-                <th>SR (%) ↑</th>
-                <th>OSR (%) ↑</th>
-                <th>nDTW (%) ↑</th>
-                <th>SPL (%) ↑</th>
-              </tr>
-            </thead>
+        <p class="section-lead">On 1,081 Test-Unseen episodes, VoLN-MLLM achieves <strong>15.0% success</strong> across five runs. Its lead over TravelUAV-VG grows from 5.5 percentage points on Easy routes to 8.4 on Hard routes.</p>
+        <figure class="comparison">
+          <a href="assets/iclr2027/test-unseen.svg" aria-label="Open the Test-Unseen comparison at full size">
+            <img src="assets/iclr2027/test-unseen.svg" width="880" height="338" alt="Test-Unseen success rate and nDTW for VoLN-MLLM and TravelUAV-VG by difficulty">
+          </a>
+        </figure>
+        <div class="results-heading">
+          <h3>Test-Unseen · Table 1</h3>
+          <a href="https://github.com/Admire-ljb/VoLN-UAV/tree/main/results/iclr2027">Download tables (CSV)</a>
+        </div>
+        <p class="results-key">Each cell shows <strong>Easy / Normal / Hard</strong>. All methods share a controller, visual target confirmation and a 40 m goal region. Each score is a mean over five runtime seeds.</p>
+        <div class="table-wrap" role="region" aria-label="Test-Unseen · Table 1" tabindex="0">
+          <table aria-label="Test-Unseen · Table 1">
+            <thead><tr><th scope="col">Method</th><th scope="col">NE (m) ↓</th><th scope="col">SR (%) ↑</th><th scope="col">OSR (%) ↑</th><th scope="col">nDTW (%) ↑</th><th scope="col">SPL (%) ↑</th></tr></thead>
             <tbody>
-              <tr>
-                <td>Random</td>
-                <td>270.1 / 310.4 / 395.2</td>
-                <td>0.4 / 0.0 / 0.0</td>
-                <td>1.4 / 0.6 / 0.2</td>
-                <td>30.1 / 22.7 / 15.1</td>
-                <td>0.3 / 0.0 / 0.0</td>
-              </tr>
-              <tr>
-                <td>Seq2Seq-VG</td>
-                <td>208.6 / 254.8 / 309.9</td>
-                <td>1.0 / 0.4 / 0.1</td>
-                <td>4.8 / 2.5 / 0.9</td>
-                <td>28.9 / 21.4 / 13.0</td>
-                <td>0.7 / 0.3 / 0.0</td>
-              </tr>
-              <tr>
-                <td>CMA-VG</td>
-                <td>174.5 / 216.8 / 266.1</td>
-                <td>1.6 / 0.8 / 0.2</td>
-                <td>6.5 / 3.9 / 1.7</td>
-                <td>33.2 / 26.4 / 18.5</td>
-                <td>1.1 / 0.6 / 0.1</td>
-              </tr>
-              <tr>
-                <td>LAG-VG</td>
-                <td>122.4 / 158.3 / 206.7</td>
-                <td>2.3 / 1.2 / 0.4</td>
-                <td>6.4 / 3.8 / 1.7</td>
-                <td>28.1 / 20.5 / 14.0</td>
-                <td>1.5 / 0.7 / 0.2</td>
-              </tr>
-              <tr class="ours">
-                <td>VoLN-MLLM</td>
-                <td>97.1 / 131.4 / 176.8</td>
-                <td>7.4 / 4.5 / 1.8</td>
-                <td>14.6 / 10.1 / 4.5</td>
-                <td>53.1 / 41.2 / 28.0</td>
-                <td>5.7 / 3.2 / 1.3</td>
-              </tr>
+              <tr><th scope="row">Random</th><td>276.9 / 318.5 / 408.7</td><td>0.7 / 0.0 / 0.0</td><td>1.8 / 0.8 / 0.8</td><td>27.8 / 21.5 / 14.2</td><td>0.5 / 0.0 / 0.0</td></tr>
+              <tr><th scope="row">Seq2Seq-VG</th><td>215.4 / 263.7 / 323.8</td><td>1.8 / 0.8 / 0.0</td><td>5.9 / 3.1 / 1.5</td><td>27.4 / 20.2 / 13.8</td><td>1.3 / 0.5 / 0.0</td></tr>
+              <tr><th scope="row">CMA-VG</th><td>180.6 / 225.3 / 277.9</td><td>2.5 / 1.3 / 0.8</td><td>8.0 / 4.9 / 2.3</td><td>31.8 / 25.1 / 17.6</td><td>1.7 / 0.9 / 0.4</td></tr>
+              <tr><th scope="row">LAG-VG</th><td>127.2 / 165.4 / 216.3</td><td>3.7 / 2.1 / 0.8</td><td>7.8 / 4.6 / 2.3</td><td>26.9 / 19.4 / 13.6</td><td>2.4 / 1.2 / 0.5</td></tr>
+              <tr><th scope="row">TravelUAV-VG</th><td>102.0 / 146.8 / 202.0</td><td>10.9 / 7.7 / 3.1</td><td>13.2 / 9.8 / 4.6</td><td>48.7 / 32.6 / 15.9</td><td>7.4 / 4.6 / 1.6</td></tr>
+              <tr class="ours"><th scope="row">VoLN-MLLM</th><td>79.6 / 101.8 / 138.2</td><td>16.4 / 14.1 / 11.5</td><td>18.5 / 15.9 / 13.1</td><td>55.4 / 46.1 / 37.2</td><td>12.1 / 9.9 / 7.1</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">Results from the arXiv preprint, ordered by difficulty (Easy / Normal / Hard).</p>
+        <p class="table-note">NE measures the final distance to the target center. SR requires correct target confirmation and termination in the goal region. OSR counts entry into the region. nDTW measures trajectory similarity and SPL weights success by path efficiency.</p>
+        <details class="result-detail">
+          <summary>Validation-Seen · Table 1</summary>
+          <p>1,082 held-out routes in five training environments. Values follow the same Easy / Normal / Hard order.</p>
+          <div class="table-wrap" role="region" aria-label="Validation-Seen · Table 1" tabindex="0">
+            <table aria-label="Validation-Seen · Table 1">
+              <thead><tr><th scope="col">Method</th><th scope="col">NE (m) ↓</th><th scope="col">SR (%) ↑</th><th scope="col">OSR (%) ↑</th><th scope="col">nDTW (%) ↑</th><th scope="col">SPL (%) ↑</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Random</th><td>274.2 / 315.6 / 406.3</td><td>1.1 / 0.0 / 0.0</td><td>2.1 / 1.0 / 0.8</td><td>27.5 / 19.1 / 11.4</td><td>0.7 / 0.0 / 0.0</td></tr>
+                <tr><th scope="row">Seq2Seq-VG</th><td>211.3 / 258.4 / 319.2</td><td>2.1 / 0.8 / 0.8</td><td>6.6 / 3.6 / 1.5</td><td>28.6 / 19.7 / 11.2</td><td>1.5 / 0.5 / 0.4</td></tr>
+                <tr><th scope="row">CMA-VG</th><td>175.8 / 219.3 / 270.6</td><td>3.0 / 1.5 / 0.8</td><td>9.1 / 5.4 / 2.3</td><td>33.1 / 24.0 / 15.3</td><td>2.0 / 1.0 / 0.4</td></tr>
+                <tr><th scope="row">LAG-VG</th><td>123.1 / 161.2 / 212.4</td><td>4.6 / 2.3 / 0.8</td><td>9.4 / 5.7 / 2.3</td><td>28.3 / 19.2 / 12.0</td><td>3.0 / 1.6 / 0.5</td></tr>
+                <tr><th scope="row">TravelUAV-VG</th><td>97.6 / 138.8 / 198.2</td><td>11.0 / 8.0 / 3.8</td><td>13.5 / 10.0 / 5.4</td><td>50.8 / 32.5 / 13.7</td><td>8.2 / 5.2 / 2.1</td></tr>
+                <tr class="ours"><th scope="row">VoLN-MLLM</th><td>74.8 / 95.3 / 130.7</td><td>18.1 / 15.7 / 13.1</td><td>19.7 / 17.5 / 14.6</td><td>56.9 / 47.1 / 36.8</td><td>13.6 / 10.8 / 8.5</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="result-detail">
+          <summary>Model ablations · Table 2</summary>
+          <p>All variants share the same visual target confirmation on Test-Unseen. Using only the current observation reduces cycle time from 1.25 to 1.05 s and lowers success from 15.0% to 7.8%.</p>
+          <div class="table-wrap" role="region" aria-label="Model ablations · Table 2" tabindex="0">
+            <table aria-label="Model ablations · Table 2">
+              <thead><tr><th scope="col">Variant</th><th scope="col">CT (s) ↓</th><th scope="col">EER (%) ↓</th><th scope="col">NE (m) ↓</th><th scope="col">SR (%) ↑</th><th scope="col">OSR (%) ↑</th><th scope="col">nDTW (%) ↑</th><th scope="col">SPL (%) ↑</th></tr></thead>
+              <tbody>
+                <tr class="ours"><th scope="row">VoLN-MLLM</th><td>1.25</td><td>0.5</td><td>94.6</td><td>15.0</td><td>16.9</td><td>49.9</td><td>10.7</td></tr>
+                <tr><th scope="row">No-Align</th><td>1.22</td><td>0.9</td><td>138.4</td><td>6.5</td><td>10.4</td><td>32.3</td><td>3.4</td></tr>
+                <tr><th scope="row">No-LoRA</th><td>1.35</td><td>5.3</td><td>152.5</td><td>7.2</td><td>11.3</td><td>29.7</td><td>3.6</td></tr>
+                <tr><th scope="row">CLIP-Input</th><td>1.87</td><td>1.2</td><td>121.6</td><td>10.0</td><td>13.0</td><td>39.8</td><td>6.1</td></tr>
+                <tr><th scope="row">Current-only</th><td>1.05</td><td>0.9</td><td>134.8</td><td>7.8</td><td>10.2</td><td>43.8</td><td>5.3</td></tr>
+                <tr><th scope="row">No-Semantic</th><td>1.40</td><td>1.1</td><td>128.9</td><td>8.7</td><td>12.7</td><td>35.5</td><td>5.0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="result-detail">
+          <summary>Beacon configurations · Table 3</summary>
+          <p>The same checkpoint runs on 1,081 paired Test-Unseen episodes with five matched seeds. Masking the first active beacon reduces success to 8.5%. Removing passive beacons raises it to 16.1%.</p>
+          <div class="table-wrap" role="region" aria-label="Beacon configurations · Table 3" tabindex="0">
+            <table aria-label="Beacon configurations · Table 3">
+              <thead><tr><th scope="col">Configuration</th><th scope="col">NE (m) ↓</th><th scope="col">SR (%) ↑</th><th scope="col">OSR (%) ↑</th><th scope="col">nDTW (%) ↑</th><th scope="col">SPL (%) ↑</th></tr></thead>
+              <tbody>
+                <tr class="ours"><th scope="row">Standard</th><td>94.6</td><td>15.0</td><td>16.9</td><td>49.9</td><td>10.7</td></tr>
+                <tr><th scope="row">Left-only</th><td>98.2</td><td>14.2</td><td>16.1</td><td>48.7</td><td>10.0</td></tr>
+                <tr><th scope="row">No-Passive</th><td>91.8</td><td>16.1</td><td>18.0</td><td>51.2</td><td>11.4</td></tr>
+                <tr><th scope="row">One-Active-Masked</th><td>126.6</td><td>8.5</td><td>9.7</td><td>39.6</td><td>5.9</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="result-detail">
+          <summary>Runtime and execution errors · Table 8</summary>
+          <p>Cycle time (CT) runs from prepared input to controller-ready output. The execution error rate (EER) counts decisions exceeding two seconds or producing invalid output, with overlapping errors counted once.</p>
+          <div class="table-wrap" role="region" aria-label="Runtime and execution errors · Table 8" tabindex="0">
+            <table aria-label="Runtime and execution errors · Table 8">
+              <thead><tr><th scope="col">Variant</th><th scope="col">CT (s) ↓</th><th scope="col">Timeout (%)</th><th scope="col">Invalid (%)</th><th scope="col">Both (%)</th><th scope="col">EER (%) ↓</th></tr></thead>
+              <tbody>
+                <tr class="ours"><th scope="row">Full</th><td>1.25</td><td>0.20</td><td>0.40</td><td>0.10</td><td>0.5</td></tr>
+                <tr><th scope="row">No-Align</th><td>1.22</td><td>0.27</td><td>0.78</td><td>0.13</td><td>0.9</td></tr>
+                <tr><th scope="row">No-LoRA</th><td>1.35</td><td>0.73</td><td>4.89</td><td>0.29</td><td>5.3</td></tr>
+                <tr><th scope="row">CLIP-Input</th><td>1.87</td><td>1.08</td><td>0.31</td><td>0.16</td><td>1.2</td></tr>
+                <tr><th scope="row">Current-only</th><td>1.05</td><td>0.20</td><td>0.80</td><td>0.10</td><td>0.9</td></tr>
+                <tr><th scope="row">No-Semantic</th><td>1.40</td><td>0.32</td><td>0.87</td><td>0.11</td><td>1.1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="result-detail">
+          <summary>Success across five runs · Table 9</summary>
+          <p>Environment and difficulty are two groupings of the same Test-Unseen episodes. SR is the mean over five runs, with the sample standard deviation in percentage points.</p>
+          <div class="table-wrap" role="region" aria-label="Success across five runs · Table 9" tabindex="0">
+            <table aria-label="Success across five runs · Table 9">
+              <thead><tr><th scope="col">Subset</th><th scope="col">Episodes</th><th scope="col">Successes in runs 1–5</th><th scope="col">SR (%) ± SD</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Campus</th><td>187</td><td>22 / 25 / 23 / 24 / 26</td><td>12.8 ± 0.85</td></tr>
+                <tr><th scope="row">Park</th><td>203</td><td>27 / 28 / 29 / 27 / 30</td><td>13.9 ± 0.64</td></tr>
+                <tr><th scope="row">Night Urban</th><td>219</td><td>32 / 30 / 34 / 33 / 32</td><td>14.7 ± 0.68</td></tr>
+                <tr><th scope="row">Ruins</th><td>231</td><td>37 / 38 / 37 / 36 / 37</td><td>16.0 ± 0.31</td></tr>
+                <tr><th scope="row">Industrial Corridor</th><td>241</td><td>42 / 41 / 40 / 42 / 38</td><td>16.8 ± 0.69</td></tr>
+                <tr><th scope="row">Easy</th><td>562</td><td>91 / 93 / 93 / 92 / 92</td><td>16.4 ± 0.15</td></tr>
+                <tr><th scope="row">Normal</th><td>389</td><td>55 / 54 / 55 / 55 / 55</td><td>14.1 ± 0.11</td></tr>
+                <tr><th scope="row">Hard</th><td>130</td><td>14 / 15 / 15 / 15 / 16</td><td>11.5 ± 0.54</td></tr>
+                <tr class="ours"><th scope="row">Test-Unseen</th><td>1,081</td><td>160 / 162 / 163 / 162 / 163</td><td>15.0 ± 0.11</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="result-detail">
+          <summary>Failure analysis · Section 6.2</summary>
+          <p>VoLN-MLLM completed 810 of 5,405 Test-Unseen executions successfully. The percentages below use the 4,595 failures as the denominator.</p>
+          <div class="table-wrap" role="region" aria-label="Failure analysis · Section 6.2" tabindex="0">
+            <table aria-label="Failure analysis · Section 6.2">
+              <thead><tr><th scope="col">Failure category</th><th scope="col">Share (%)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Budget exhausted before goal-region entry</th><td>85.81</td></tr>
+                <tr><th scope="row">Collision</th><td>7.12</td></tr>
+                <tr><th scope="row">Premature target-triggered termination</th><td>2.46</td></tr>
+                <tr><th scope="row">Goal-region entry without successful termination</th><td>2.24</td></tr>
+                <tr><th scope="row">Other execution errors</th><td>2.37</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
       </div>
     </section>
 
     <section class="section" id="qualitative">
       <div class="container-wide">
         <h2 class="section-title">Qualitative Analysis</h2>
-        <p class="section-lead">Active-beacon selection and passive-distractor rejection determine whether local decisions remain aligned with the route.</p>
-
+        <p class="section-lead">Two nighttime flights show how the agent responds to competing cues.</p>
         <figure class="figure wide">
-          <img src="assets/paper/fig6_beacon_case.png" alt="Aligned successful and failed rollouts for beacon discrimination">
-          <figcaption class="caption"><strong>Beacon-discrimination case study.</strong> The successful rollout ignores passive distractors and re-identifies the goal. The failed rollout commits to a passive cue, produces an incorrect local update, and accumulates drift.</figcaption>
+          <img loading="lazy" src="assets/iclr2027/night-rollouts.png" alt="Two nighttime rollouts sharing a visual goal, with a route deviation in the lower sequence">
+          <figcaption class="caption"><strong>Nighttime navigation.</strong> The upper rollout follows the directional cues toward the target. The lower rollout deviates near a billboard and passive beacons without seeing the goal. Frame indices refer to recorded observations.</figcaption>
         </figure>
       </div>
     </section>
@@ -599,11 +704,11 @@
     <section class="section" id="demonstrations">
       <div class="container-wide">
         <h2 class="section-title">Simulation and Real-World Demonstrations</h2>
-        <p class="section-lead">The physical testbed is a preliminary qualitative feasibility study rather than a large-scale quantitative real-world benchmark.</p>
+        <p class="section-lead">The indoor flight illustrates the task in a scaled urban scene. The quantitative results above come from simulation.</p>
 
         <figure class="figure medium">
-          <img src="assets/paper/fig7_real_testbed.png" alt="Physical indoor VoLN testbed with trajectory and beacon overlays">
-          <figcaption class="caption"><strong>Physical indoor testbed.</strong> The overlay marks the UAV, executed trajectory, next visual beacon, and goal region under the same visual-goal interface.</figcaption>
+          <img src="assets/iclr2027/testbed.png" alt="Physical indoor VoLN testbed with trajectory and beacon overlays">
+          <figcaption class="caption"><strong>Physical indoor testbed.</strong> The UAV crosses a roundabout and turns near a miniature directional beacon toward the hilltop goal. Motion capture provides the pose measurements for constructing motion states.</figcaption>
         </figure>
 
         <div class="videos">
@@ -632,7 +737,7 @@
       <div class="container">
         <h2 class="section-title">Resources</h2>
         <p class="resource-note">
-          The <a href="https://huggingface.co/datasets/Louj/VoLN-UAV-dataset">navigation dataset</a> provides sharded trajectories, RGB observations, annotations, and metadata. The <a href="https://huggingface.co/datasets/Louj/VoLN-UAV-ENV">simulator package</a> provides the Unreal Engine and AirSim environments for online evaluation. Training, benchmark construction, VoLN-adapted baselines, and evaluation scripts are available in the <a href="https://github.com/Admire-ljb/VoLN-UAV">code repository</a>.
+          The <a href="https://huggingface.co/datasets/Louj/VoLN-UAV-dataset">navigation dataset</a> provides sharded trajectories, RGB observations, annotations, and metadata. The <a href="https://huggingface.co/datasets/Louj/VoLN-UAV-ENV">simulator package</a> provides the Unreal Engine and AirSim environments for online evaluation. The <a href="https://github.com/Admire-ljb/VoLN-UAV/tree/main/results/iclr2027">ICLR 2027 tables</a> contain the results reported here. The <a href="https://github.com/Admire-ljb/VoLN-UAV">training and evaluation scripts</a> cover the earlier arXiv protocol with a learned stop signal.
         </p>
       </div>
     </section>

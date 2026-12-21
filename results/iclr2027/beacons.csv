@@ -1,0 +1,5 @@
+configuration,NE_m,SR_pct,OSR_pct,nDTW_pct,SPL_pct
+Standard,94.6,15.0,16.9,49.9,10.7
+Left-only,98.2,14.2,16.1,48.7,10.0
+No-Passive,91.8,16.1,18.0,51.2,11.4
+One-Active-Masked,126.6,8.5,9.7,39.6,5.9

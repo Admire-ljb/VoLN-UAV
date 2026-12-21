@@ -1,0 +1,6 @@
+failure_category,share_of_4595_failures_pct
+Budget exhausted before goal-region entry,85.81
+Collision,7.12
+Premature target-triggered termination,2.46
+Goal-region entry without successful termination,2.24
+Other execution errors,2.37
