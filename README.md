@@ -27,123 +27,6 @@ We further present VoLN-MLLM, a reference method that separates waypoint plannin
 
 On Test-Unseen, VoLN-MLLM achieves success rates of 16.4%, 14.1%, and 11.5% on Easy, Normal, and Hard episodes, respectively. These results highlight the remaining challenges in effectively integrating observation history and achieving reliable long-horizon navigation. Code is available at [https://github.com/Admire-ljb/VoLN-UAV](https://github.com/Admire-ljb/VoLN-UAV).
 
-## ICLR 2027 results
-
-**Test-Unseen.** VoLN-MLLM achieves **15.0%** success across 1,081 episodes in five held-out environments. Its lead over TravelUAV-VG grows from 5.5 percentage points on Easy routes to 8.4 on Hard routes.
-
-![Test-Unseen success rate and nDTW for VoLN-MLLM and TravelUAV-VG by difficulty](docs/assets/iclr2027/test-unseen.svg)
-
-**Table 1 · Test-Unseen.** Values in each cell follow **Easy / Normal / Hard** order. All methods use the same controller, visual target confirmation and 40 m goal region. Results are means over five runtime seeds.
-
-| Method | NE (m) ↓ | SR (%) ↑ | OSR (%) ↑ | nDTW (%) ↑ | SPL (%) ↑ |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| Random | 276.9 / 318.5 / 408.7 | 0.7 / 0.0 / 0.0 | 1.8 / 0.8 / 0.8 | 27.8 / 21.5 / 14.2 | 0.5 / 0.0 / 0.0 |
-| Seq2Seq-VG | 215.4 / 263.7 / 323.8 | 1.8 / 0.8 / 0.0 | 5.9 / 3.1 / 1.5 | 27.4 / 20.2 / 13.8 | 1.3 / 0.5 / 0.0 |
-| CMA-VG | 180.6 / 225.3 / 277.9 | 2.5 / 1.3 / 0.8 | 8.0 / 4.9 / 2.3 | 31.8 / 25.1 / 17.6 | 1.7 / 0.9 / 0.4 |
-| LAG-VG | 127.2 / 165.4 / 216.3 | 3.7 / 2.1 / 0.8 | 7.8 / 4.6 / 2.3 | 26.9 / 19.4 / 13.6 | 2.4 / 1.2 / 0.5 |
-| TravelUAV-VG | 102.0 / 146.8 / 202.0 | 10.9 / 7.7 / 3.1 | 13.2 / 9.8 / 4.6 | 48.7 / 32.6 / 15.9 | 7.4 / 4.6 / 1.6 |
-| **VoLN-MLLM** | **79.6 / 101.8 / 138.2** | **16.4 / 14.1 / 11.5** | **18.5 / 15.9 / 13.1** | **55.4 / 46.1 / 37.2** | **12.1 / 9.9 / 7.1** |
-
-Navigation error (NE) measures the final distance to the target center. Success rate (SR) requires correct target confirmation and termination inside the goal region. Oracle success rate (OSR) counts any entry into the region. nDTW measures trajectory similarity and SPL weights success by path efficiency.
-
-<details>
-<summary><strong>Validation-Seen · Table 1</strong></summary>
-
-1,082 held-out routes in five training environments. Values follow the same Easy / Normal / Hard order.
-
-| Method | NE (m) ↓ | SR (%) ↑ | OSR (%) ↑ | nDTW (%) ↑ | SPL (%) ↑ |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| Random | 274.2 / 315.6 / 406.3 | 1.1 / 0.0 / 0.0 | 2.1 / 1.0 / 0.8 | 27.5 / 19.1 / 11.4 | 0.7 / 0.0 / 0.0 |
-| Seq2Seq-VG | 211.3 / 258.4 / 319.2 | 2.1 / 0.8 / 0.8 | 6.6 / 3.6 / 1.5 | 28.6 / 19.7 / 11.2 | 1.5 / 0.5 / 0.4 |
-| CMA-VG | 175.8 / 219.3 / 270.6 | 3.0 / 1.5 / 0.8 | 9.1 / 5.4 / 2.3 | 33.1 / 24.0 / 15.3 | 2.0 / 1.0 / 0.4 |
-| LAG-VG | 123.1 / 161.2 / 212.4 | 4.6 / 2.3 / 0.8 | 9.4 / 5.7 / 2.3 | 28.3 / 19.2 / 12.0 | 3.0 / 1.6 / 0.5 |
-| TravelUAV-VG | 97.6 / 138.8 / 198.2 | 11.0 / 8.0 / 3.8 | 13.5 / 10.0 / 5.4 | 50.8 / 32.5 / 13.7 | 8.2 / 5.2 / 2.1 |
-| **VoLN-MLLM** | **74.8 / 95.3 / 130.7** | **18.1 / 15.7 / 13.1** | **19.7 / 17.5 / 14.6** | **56.9 / 47.1 / 36.8** | **13.6 / 10.8 / 8.5** |
-
-</details>
-
-<details>
-<summary><strong>Model ablations · Table 2</strong></summary>
-
-All variants share the same visual target confirmation on Test-Unseen. Using only the current observation reduces cycle time from 1.25 to 1.05 s and lowers success from 15.0% to 7.8%.
-
-| Variant | CT (s) ↓ | EER (%) ↓ | NE (m) ↓ | SR (%) ↑ | OSR (%) ↑ | nDTW (%) ↑ | SPL (%) ↑ |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **VoLN-MLLM** | **1.25** | **0.5** | **94.6** | **15.0** | **16.9** | **49.9** | **10.7** |
-| No-Align | 1.22 | 0.9 | 138.4 | 6.5 | 10.4 | 32.3 | 3.4 |
-| No-LoRA | 1.35 | 5.3 | 152.5 | 7.2 | 11.3 | 29.7 | 3.6 |
-| CLIP-Input | 1.87 | 1.2 | 121.6 | 10.0 | 13.0 | 39.8 | 6.1 |
-| Current-only | 1.05 | 0.9 | 134.8 | 7.8 | 10.2 | 43.8 | 5.3 |
-| No-Semantic | 1.40 | 1.1 | 128.9 | 8.7 | 12.7 | 35.5 | 5.0 |
-
-</details>
-
-<details>
-<summary><strong>Beacon configurations · Table 3</strong></summary>
-
-The same checkpoint runs on 1,081 paired Test-Unseen episodes with five matched seeds. Masking the first active beacon reduces success to 8.5%. Removing passive beacons raises it to 16.1%.
-
-| Configuration | NE (m) ↓ | SR (%) ↑ | OSR (%) ↑ | nDTW (%) ↑ | SPL (%) ↑ |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| **Standard** | **94.6** | **15.0** | **16.9** | **49.9** | **10.7** |
-| Left-only | 98.2 | 14.2 | 16.1 | 48.7 | 10.0 |
-| No-Passive | 91.8 | 16.1 | 18.0 | 51.2 | 11.4 |
-| One-Active-Masked | 126.6 | 8.5 | 9.7 | 39.6 | 5.9 |
-
-</details>
-
-<details>
-<summary><strong>Runtime and execution errors · Table 8</strong></summary>
-
-Cycle time (CT) runs from prepared input to controller-ready output. The execution error rate (EER) counts decisions exceeding two seconds or producing invalid output, with overlapping errors counted once.
-
-| Variant | CT (s) ↓ | Timeout (%) | Invalid (%) | Both (%) | EER (%) ↓ |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| **Full** | **1.25** | **0.20** | **0.40** | **0.10** | **0.5** |
-| No-Align | 1.22 | 0.27 | 0.78 | 0.13 | 0.9 |
-| No-LoRA | 1.35 | 0.73 | 4.89 | 0.29 | 5.3 |
-| CLIP-Input | 1.87 | 1.08 | 0.31 | 0.16 | 1.2 |
-| Current-only | 1.05 | 0.20 | 0.80 | 0.10 | 0.9 |
-| No-Semantic | 1.40 | 0.32 | 0.87 | 0.11 | 1.1 |
-
-</details>
-
-<details>
-<summary><strong>Success across five runs · Table 9</strong></summary>
-
-Environment and difficulty are two groupings of the same Test-Unseen episodes. SR is the mean over five runs, with the sample standard deviation in percentage points.
-
-| Subset | Episodes | Successes in runs 1–5 | SR (%) ± SD |
-| :--- | ---: | ---: | ---: |
-| Campus | 187 | 22 / 25 / 23 / 24 / 26 | 12.8 ± 0.85 |
-| Park | 203 | 27 / 28 / 29 / 27 / 30 | 13.9 ± 0.64 |
-| Night Urban | 219 | 32 / 30 / 34 / 33 / 32 | 14.7 ± 0.68 |
-| Ruins | 231 | 37 / 38 / 37 / 36 / 37 | 16.0 ± 0.31 |
-| Industrial Corridor | 241 | 42 / 41 / 40 / 42 / 38 | 16.8 ± 0.69 |
-| Easy | 562 | 91 / 93 / 93 / 92 / 92 | 16.4 ± 0.15 |
-| Normal | 389 | 55 / 54 / 55 / 55 / 55 | 14.1 ± 0.11 |
-| Hard | 130 | 14 / 15 / 15 / 15 / 16 | 11.5 ± 0.54 |
-| **Test-Unseen** | **1,081** | **160 / 162 / 163 / 162 / 163** | **15.0 ± 0.11** |
-
-</details>
-
-<details>
-<summary><strong>Failure analysis · Section 6.2</strong></summary>
-
-VoLN-MLLM completed 810 of 5,405 Test-Unseen executions successfully. The percentages below use the 4,595 failures as the denominator.
-
-| Failure category | Share (%) |
-| :--- | ---: |
-| Budget exhausted before goal-region entry | 85.81 |
-| Collision | 7.12 |
-| Premature target-triggered termination | 2.46 |
-| Goal-region entry without successful termination | 2.24 |
-| Other execution errors | 2.37 |
-
-</details>
-
-[Download the six result tables (CSV)](results/iclr2027/) · [View the project page](https://admire-ljb.github.io/VoLN-UAV/#results)
-
 ## Visual Demonstrations
 
 <table>
@@ -159,7 +42,7 @@ VoLN-MLLM completed 810 of 5,405 Test-Unseen executions successfully. The percen
 
 ## Code release and reproduction
 
-The results above come from the accepted ICLR 2027 paper. The training and evaluation commands below cover the [earlier arXiv release](https://arxiv.org/abs/2607.21400), which uses a learned stop signal and a different evaluation protocol.
+The training and evaluation commands below cover the [earlier arXiv release](https://arxiv.org/abs/2607.21400), which uses a learned stop signal and a different evaluation protocol.
 
 The repository covers:
 
