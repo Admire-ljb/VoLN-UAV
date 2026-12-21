@@ -1,31 +1,20 @@
-<p><a href="./README_CN.md">中文</a> · <strong>English</strong></p>
+<p><a href="https://github.com/Admire-ljb/VoLN-UAV/tree/zh-CN">中文</a> · <strong>English</strong></p>
 
 <div align="center">
 
 # [ICLR 2027] VoLN: Vision-Only Long-Horizon Navigation—Paradigm, Benchmark, and Method
 
 <p align="center">
-  <a href="https://admire-ljb.github.io/VoLN-UAV/"><img src="docs/assets/iclr2027/project.svg" alt="Project Page" height="30"></a>
-  <a href="https://openreview.net/pdf?id=zExAi2JK6f"><img src="docs/assets/iclr2027/paper.svg" alt="Paper" height="30"></a>
-</p>
-<p align="center">
-  <a href="https://openreview.net/forum?id=zExAi2JK6f">OpenReview</a>  &nbsp; · &nbsp;
-  <a href="https://arxiv.org/abs/2607.21400">arXiv</a>  &nbsp; · &nbsp;
-  <a href="https://huggingface.co/datasets/Louj/VoLN-UAV-dataset">Dataset</a>  &nbsp; · &nbsp;
-  <a href="https://huggingface.co/datasets/Louj/VoLN-UAV-ENV">Simulator Environments</a>
+  <a href="https://admire-ljb.github.io/VoLN-UAV/">🌐 <strong>Project Page</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://arxiv.org/pdf/2607.21400">📄 <strong>Paper</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://huggingface.co/datasets/Louj/VoLN-UAV-dataset">🤗 <strong>Dataset</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://huggingface.co/datasets/Louj/VoLN-UAV-ENV">🧭 <strong>Simulator Environments</strong></a>
 </p>
 
 </div>
-
-## Abstract
-
-Vision-and-Language Navigation (VLN) provides route-level guidance through language instructions, but preparing such instructions typically requires prior knowledge of the environment and intended route. Image-goal navigation specifies destinations without route descriptions; however, in long-range outdoor UAV navigation, the target may remain outside the current field of view for much of the flight. Agents must therefore make successive navigation decisions without explicit route instructions or direct visual access to the destination. This motivates acquiring guidance from visual cues encountered along the way.
-
-We propose Vision-Only Long-Horizon Navigation (VoLN), a paradigm that retains image-based goal specification while requiring agents to discover, interpret, and integrate scene-embedded semantic beacons for long-horizon navigation. We instantiate VoLN through VoLN-UAV, a benchmark comprising 7,210 episodes across 17 simulated environments, with continuous 3D navigation, substantial viewpoint variation, and held-out environment evaluation. Active beacons provide local route guidance, while passive beacons introduce competing cues.
-
-We further present VoLN-MLLM, a reference method that separates waypoint planning from visual target confirmation. Visual–semantic alignment supports a Vicuna-based planner that predicts 3D waypoints from recent observations, retrieved concepts, and body-frame motion states. A separate target-confirmation branch uses target regions extracted from goal images as visual prompts to terminate the episode upon target detection.
-
-On Test-Unseen, VoLN-MLLM achieves success rates of 16.4%, 14.1%, and 11.5% on Easy, Normal, and Hard episodes, respectively. These results highlight the remaining challenges in effectively integrating observation history and achieving reliable long-horizon navigation. Code is available at [https://github.com/Admire-ljb/VoLN-UAV](https://github.com/Admire-ljb/VoLN-UAV).
 
 ## Visual Demonstrations
 
@@ -40,9 +29,9 @@ On Test-Unseen, VoLN-MLLM achieves success rates of 16.4%, 14.1%, and 11.5% on E
   </tr>
 </table>
 
-## Code release and reproduction
+## Reproduction Scope
 
-The training and evaluation commands below cover the [earlier arXiv release](https://arxiv.org/abs/2607.21400), which uses a learned stop signal and a different evaluation protocol.
+This README is the reproducibility guide for the released VoLN training and evaluation code. For the method overview, headline results, dataset visualizations, qualitative cases, and simulation/real-world videos, visit the [project page](https://admire-ljb.github.io/VoLN-UAV/).
 
 The repository covers:
 
@@ -54,11 +43,11 @@ The repository covers:
 
 The [navigation dataset](https://huggingface.co/datasets/Louj/VoLN-UAV-dataset) and [simulator environments](https://huggingface.co/datasets/Louj/VoLN-UAV-ENV) are released separately and are not duplicated in this repository.
 
-## VoLN-UAV benchmark
+## Experimental Protocol
 
 ### Dataset splits
 
-VoLN-UAV contains **7,210 episodes**. Validation-Seen contains disjoint
+The manuscript uses **7,210 episodes**. Validation-Seen contains disjoint
 trajectories from five environments represented in the training pool, while
 Test-Unseen contains five held-out environments:
 
@@ -71,18 +60,23 @@ Test-Unseen contains five held-out environments:
 Difficulty is defined by reference path length:
 
 - **Easy:** less than 300 m
-- **Normal:** 300 m to under 450 m
+- **Normal:** 300–450 m
 - **Hard:** at least 450 m
 
-### ICLR 2027 method and evaluation
+### Model stages
 
-1. **Visual–semantic alignment.** An adapter maps frozen DINOv3 features into CLIP image space. Each observation retrieves the closest of 64 descriptors by cosine similarity.
-2. **Waypoint planning.** A LoRA-adapted Vicuna-7B-v1.5 planner combines the last eight observations, semantic cues and body-frame motion states to predict eight 3D waypoints.
-3. **Target confirmation.** A frozen YOLOE detector extracts visual prompts from the three goal views and checks onboard images every two seconds. A confirmed detection interrupts waypoint execution and ends the episode.
+VoLN-MLLM has two stages:
 
-Each episode allows up to 128 planning decisions. All methods use the same target-confirmation procedure. Success requires correct confirmation and termination within 40 m of the target center before the budget runs out.
+1. **Visual-semantic alignment.** A lightweight adapter maps frozen DINOv3 ViT-B/16 features into the frozen CLIP ViT-B/16 image-embedding space using cosine distillation.
+2. **Trajectory planning.** A frozen Vicuna-7B-v1.5 backbone jointly encodes aligned observation history, three terminal goal views, proprioception, and top-\(k\) category tokens retrieved from the fixed semantic bank. The released configuration uses \(k=8\). Rank-16 LoRA modules adapt its attention and feed-forward projections; learned heads predict eight body-frame relative 3D waypoints and a stop signal.
 
-### Earlier release configuration index
+### Evaluation rules
+
+The trained baselines are visual-goal adaptations of instruction-following navigation models. All methods receive the same VoLN observations and share waypoint supervision, action interface, stopping rule, and evaluation protocol.
+
+The policy receives onboard RGB and deployable body-frame proprioception; world-frame poses remain supervision/evaluation metadata. Training samples use the final three consecutive RGB frames as the visual goal and body-frame relative waypoint targets. The paper protocol uses at most 128 decisions per episode and a 4 m three-dimensional goal region. SR and SPL require the policy to issue an explicit stop inside that region; OSR records whether the executed trajectory enters it at any time. The stop threshold is calibrated on Validation-Seen and stored in `planner_best.pt`.
+
+### Configuration index
 
 | Experiment | Configuration or launcher |
 |---|---|
@@ -222,7 +216,7 @@ python scripts/run_dataset_release_pipeline.py --stages build train-adapter trai
 
 The VoLN-adapted baselines have separate training entry points and checkpoints. See [baseline documentation](docs/voln_adapted_baselines.md) for Seq2Seq-VG, CMA-VG, and LAG-VG.
 
-Run the three released ablations (`No-Align`, `No-LoRA`, and `CLIP-Input`) with their independent checkpoints:
+Run the three manuscript ablations (`No-Align`, `No-LoRA`, and `CLIP-Input`) with their independent checkpoints:
 
 ~~~bash
 python scripts/run_ablation_experiments.py --stages train airsim --device cuda
@@ -250,7 +244,7 @@ python -m voln_uav.cli.eval_airsim \
   --device cuda
 ~~~
 
-Run the released methods on Validation-Seen and Test-Unseen:
+Run all manuscript methods on Validation-Seen and Test-Unseen:
 
 ~~~bash
 python scripts/run_benchmark_evaluation.py \
@@ -259,7 +253,7 @@ python scripts/run_benchmark_evaluation.py \
   --device cuda
 ~~~
 
-The evaluation launcher verifies the complete split before evaluation. For a
+The manuscript launcher verifies the complete split before evaluation. For a
 selected-scene diagnostic on a partial release, run:
 
 ~~~bash
@@ -274,10 +268,10 @@ python -m voln_uav.cli.eval_airsim \
 Each run writes `scene_coverage.json`. Add `--strict-scenes` to reject a missing
 requested scene.
 
-## Earlier arXiv results and consistency checks
+## Experimental Results and Consistency Checks
 
 `configs/experiment_results.yaml` is the machine-readable source for the numbers
-reported in the arXiv preprint. Generated closed-loop logs are compared with this table
+reported in the paper. Generated closed-loop logs are compared with this table
 and summarized separately in `run_coverage.json`.
 
 The committed result package is not limited to YAML. It includes normalized
@@ -323,6 +317,10 @@ Missing run directories are listed as `skipped_missing` in
 `run_coverage.json`. Use `--strict-runs` for release verification that must
 include every method and split.
 
+| Test-Unseen SR | Test-Unseen nDTW |
+|---|---|
+| ![Test-Unseen SR](results/experiments/figures/test_unseen_sr.png) | ![Test-Unseen nDTW](results/experiments/figures/test_unseen_ndtw.png) |
+
 ## Repository Structure
 
 ~~~text
@@ -345,12 +343,15 @@ docs/             Project page, demonstrations, and baseline documentation
 If you find this work helpful, please consider citing our paper:
 
 ~~~bibtex
-@inproceedings{lou2027voln,
-  title     = {{VoLN}: Vision-Only Long-Horizon Navigation---Paradigm, Benchmark, and Method},
-  author    = {Lou, Jiabin and Wang, Haopeng and Wang, Yuanshuai and Liu, Xinyu and Lv, Xuxin and Guo, Yuxin and Huang, Lei and Shi, Rongye and Wu, Wenjun},
-  booktitle = {International Conference on Learning Representations},
-  year      = {2027},
-  url       = {https://openreview.net/forum?id=zExAi2JK6f}
+@article{lou2026voln,
+  title  = {VoLN: Vision-Only Long-Horizon Navigation---Paradigm, Benchmark, and Method},
+  author = {Lou, Jiabin and Wang, Haopeng and Wang, Yuanshuai and Liu, Xinyu and Lv, Xuxin and Guo, Yuxin and Huang, Lei and Shi, Rongye and Wu, Wenjun},
+  journal = {arXiv preprint arXiv:2607.21400},
+  year   = {2026},
+  eprint = {2607.21400},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url    = {https://arxiv.org/abs/2607.21400}
 }
 ~~~
 
