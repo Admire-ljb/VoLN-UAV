@@ -343,15 +343,12 @@ docs/             Project page, demonstrations, and baseline documentation
 If you find this work helpful, please consider citing our paper:
 
 ~~~bibtex
-@article{lou2026voln,
-  title  = {VoLN: Vision-Only Long-Horizon Navigation---Paradigm, Benchmark, and Method},
-  author = {Lou, Jiabin and Wang, Haopeng and Wang, Yuanshuai and Liu, Xinyu and Lv, Xuxin and Guo, Yuxin and Huang, Lei and Shi, Rongye and Wu, Wenjun},
-  journal = {arXiv preprint arXiv:2607.21400},
-  year   = {2026},
-  eprint = {2607.21400},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.RO},
-  url    = {https://arxiv.org/abs/2607.21400}
+@inproceedings{lou2027voln,
+  title     = {{VoLN}: Vision-Only Long-Horizon Navigation---Paradigm, Benchmark, and Method},
+  author    = {Lou, Jiabin and Wang, Haopeng and Wang, Yuanshuai and Liu, Xinyu and Lv, Xuxin and Guo, Yuxin and Huang, Lei and Shi, Rongye and Wu, Wenjun},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=zExAi2JK6f}
 }
 ~~~
 
