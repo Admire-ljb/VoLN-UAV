@@ -1,0 +1,10 @@
+grouping,subset,episodes_per_run,successes_1,successes_2,successes_3,successes_4,successes_5,SR_mean_pct,SR_sample_sd_pp
+environment,Campus,187,22,25,23,24,26,12.8,0.85
+environment,Park,203,27,28,29,27,30,13.9,0.64
+environment,Night Urban,219,32,30,34,33,32,14.7,0.68
+environment,Ruins,231,37,38,37,36,37,16.0,0.31
+environment,Industrial Corridor,241,42,41,40,42,38,16.8,0.69
+difficulty,Easy,562,91,93,93,92,92,16.4,0.15
+difficulty,Normal,389,55,54,55,55,55,14.1,0.11
+difficulty,Hard,130,14,15,15,15,16,11.5,0.54
+overall,Test-Unseen,1081,160,162,163,162,163,15.0,0.11
