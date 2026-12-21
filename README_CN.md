@@ -281,7 +281,7 @@ docs/             项目主页、演示与基线文档
 ~~~bibtex
 @inproceedings{lou2027voln,
   title     = {{VoLN}: Vision-Only Long-Horizon Navigation---Paradigm, Benchmark, and Method},
-  author    = {Lou, Jiabin and Wang, Haopeng and Wang, Yuanshuai and Liu, Xinyu and Lv, Xuxin and Guo, Yuxin and Huang, Lei and Shi, Rongye and Wu, Wenjun},
+  author    = {Lou, Jiabin and Wang, Haopeng and Wang, Yuanshuai and Liu, Xinyu and Lv, Xuxin and Guo, Yuxin and Liao, Xingchuang and Huang, Lei and Shi, Rongye and Wu, Wenjun},
   booktitle = {International Conference on Learning Representations},
   year      = {2027},
   url       = {https://openreview.net/forum?id=zExAi2JK6f}
