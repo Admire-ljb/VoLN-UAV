@@ -5,27 +5,16 @@
 # [ICLR 2027] VoLN：纯视觉长程导航——范式、基准与方法
 
 <p align="center">
-  <a href="https://admire-ljb.github.io/VoLN-UAV/"><img src="docs/assets/iclr2027/project.svg" alt="Project Page" height="30"></a>
-  <a href="https://openreview.net/pdf?id=zExAi2JK6f"><img src="docs/assets/iclr2027/paper.svg" alt="Paper" height="30"></a>
-</p>
-<p align="center">
-  <a href="https://openreview.net/forum?id=zExAi2JK6f">OpenReview</a>  &nbsp; · &nbsp;
-  <a href="https://arxiv.org/abs/2607.21400">arXiv</a>  &nbsp; · &nbsp;
-  <a href="https://huggingface.co/datasets/Louj/VoLN-UAV-dataset">数据集</a>  &nbsp; · &nbsp;
-  <a href="https://huggingface.co/datasets/Louj/VoLN-UAV-ENV">仿真环境</a>
+  <a href="https://admire-ljb.github.io/VoLN-UAV/">🌐 <strong>项目主页</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://arxiv.org/pdf/2607.21400">📄 <strong>论文</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://huggingface.co/datasets/Louj/VoLN-UAV-dataset">🤗 <strong>数据集</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://huggingface.co/datasets/Louj/VoLN-UAV-ENV">🧭 <strong>仿真环境</strong></a>
 </p>
 
 </div>
-
-## 摘要
-
-视觉语言导航（VLN）通过语言指令引导智能体沿路线前进，但编写这些指令通常需要预先了解环境和预定路线。图像目标导航可以直接用图像指定目的地，无需描述路线。然而，在户外长距离无人机导航中，目标可能在大部分飞行时间里都处于视野之外。智能体既没有明确的路线指令，也无法直接看到目的地，仍需连续作出导航决策。因此，我们尝试从沿途遇到的视觉线索中获取引导。
-
-我们提出纯视觉长程导航（VoLN）范式，保留以图像指定目标的方式，要求智能体在长程导航中发现、解读并整合嵌入场景的语义信标。我们据此构建了 VoLN-UAV 基准，涵盖 17 个仿真环境中的 7,210 个导航回合，支持连续三维导航，包含大幅视角变化，并在留出的未见环境中进行评测。主动信标提供局部路线引导，被动信标则引入相互竞争的线索。
-
-我们还提出参考方法 VoLN-MLLM，将航点规划与视觉目标确认分开。借助视觉与语义对齐，基于 Vicuna 的规划器根据近期观测、检索到的概念和机体坐标系下的运动状态预测三维航点。独立的目标确认分支从目标图像中提取目标区域作为视觉提示，检测到指定目标后终止当前回合。
-
-在 Test-Unseen 测试集上，VoLN-MLLM 在简单、普通和困难回合中的成功率分别为 16.4%、14.1% 和 11.5%。这些结果表明，如何有效整合历史观测、实现可靠的长程导航，仍是有待解决的难题。 代码见 [VoLN-UAV 公开仓库](https://github.com/Admire-ljb/VoLN-UAV)。
 
 ## 可视化演示
 
@@ -40,9 +29,9 @@
   </tr>
 </table>
 
-## 已发布代码与复现范围
+## 复现范围
 
-下方训练和评测命令对应[早期 arXiv 版本](https://arxiv.org/abs/2607.21400)。该版本使用学习到的停止信号，评测协议和录用稿不同。
+本 README 面向 VoLN 训练与评估代码的复现。方法概览、主要结果、数据集可视化、定性案例以及仿真与真机视频请访问[项目主页](https://admire-ljb.github.io/VoLN-UAV/)。
 
 本仓库包含：
 
@@ -54,11 +43,11 @@
 
 [导航数据集](https://huggingface.co/datasets/Louj/VoLN-UAV-dataset)和[仿真环境](https://huggingface.co/datasets/Louj/VoLN-UAV-ENV)独立发布，不在本仓库中重复存储。
 
-## VoLN-UAV 基准
+## 实验协议
 
 ### 数据划分
 
-VoLN-UAV 包含 **7,210 个导航回合**。Validation-Seen 包含来自训练环境池中 5 个环境、且与训练轨迹不重叠的轨迹；Test-Unseen 包含 5 个未见环境：
+论文使用 **7,210 个 episodes**。Validation-Seen 包含来自训练环境池中 5 个环境、且与训练轨迹不重叠的轨迹；Test-Unseen 包含 5 个未见环境：
 
 | 数据划分 | Episodes | 比例 | 评估名称 |
 |---|---:|---:|---|
@@ -69,18 +58,23 @@ VoLN-UAV 包含 **7,210 个导航回合**。Validation-Seen 包含来自训练�
 难度按照参考轨迹长度划分：
 
 - **Easy：** 小于 300 m
-- **Normal：** 300 m 至不足 450 m
+- **Normal：** 300–450 m
 - **Hard：** 不小于 450 m
 
-### 录用版方法与评测协议
+### 模型阶段
 
-1. **视觉与语义对齐。** 适配器将冻结的 DINOv3 特征映射到 CLIP 图像特征空间。每次观测从 64 个描述词中选择余弦相似度最高的一项。
-2. **航点规划。** 经 LoRA 适配的 Vicuna-7B-v1.5 规划器整合最近 8 次观测、语义线索和机体坐标系下的运动状态，预测未来 8 个三维航点。
-3. **目标确认。** 冻结的 YOLOE 从三张目标图像中提取视觉提示，每 2 秒检查一次机载图像。确认指定目标后，系统中断航点执行并终止回合。
+VoLN-MLLM 包含两个阶段：
 
-每回合最多进行 128 次规划。各方法采用同一目标确认流程，必须在预算耗尽前正确确认目标并在距目标中心 40 米以内终止，才计为成功。
+1. **视觉—语义对齐。** 轻量适配器使用余弦蒸馏，将冻结的 DINOv3 ViT-B/16 特征映射到冻结的 CLIP ViT-B/16 图像嵌入空间。
+2. **轨迹规划。** 冻结的 Vicuna-7B-v1.5 联合编码对齐后的观测历史、3 张终点目标图像、机体状态以及从固定语义库检索的 top-\(k\) 类别 token。发布配置采用 \(k=8\)。Rank-16 LoRA 用于适配注意力与前馈投影，预测头输出 8 个机体系相对三维 waypoint 和停止信号。
 
-### 早期版本配置索引
+### 评估规则
+
+所有方法接收相同的 VoLN 观测，并共享 waypoint 监督、动作接口、停止规则和评估协议。策略输入为机载 RGB 与可部署的机体系状态；世界坐标位姿仅用于监督和评估。
+
+训练样本使用轨迹末尾连续 3 帧作为视觉目标，并采用机体系相对 waypoint 作为预测目标。每个 episode 最多执行 128 次决策，目标区域为半径 4 m 的三维区域。SR 和 SPL 要求策略在目标区域内显式停止；OSR 统计执行轨迹是否曾进入目标区域。停止阈值在 Validation-Seen 上校准并保存在 `planner_best.pt` 中。
+
+### 配置索引
 
 | 实验 | 配置或启动脚本 |
 |---|---|
@@ -159,7 +153,7 @@ $env:EVAL_MODE="fast"
 
 </details>
 
-使用 <code>scripts\report_metrics.cmd</code> 汇总运行目录中的评估指标。
+使用 <code>scripts\report_metrics.cmd</code> 汇总运行目录中的论文指标。
 
 ## 训练
 
@@ -177,7 +171,7 @@ python scripts/run_dataset_release_pipeline.py --stages build train-adapter trai
 
 VoLN 基线使用各自独立的训练入口与 checkpoint。Seq2Seq-VG、CMA-VG 和 LAG-VG 的详细说明见[基线文档](docs/voln_adapted_baselines.md)。
 
-运行已发布的 No-Align、No-LoRA 和 CLIP-Input 三组消融实验：
+运行 No-Align、No-LoRA 和 CLIP-Input 三组消融实验：
 
 ~~~bash
 python scripts/run_ablation_experiments.py --stages train airsim --device cuda
@@ -194,7 +188,7 @@ python -m voln_uav.cli.eval_airsim --config configs/eval_airsim_dataset_release.
 python -m voln_uav.cli.eval_airsim --config configs/eval_airsim_dataset_release.yaml --device cuda
 ~~~
 
-在 Validation-Seen 和 Test-Unseen 上运行已发布代码中的各个方法：
+在 Validation-Seen 和 Test-Unseen 上运行全部论文方法：
 
 ~~~bash
 python scripts/run_benchmark_evaluation.py \
@@ -203,7 +197,7 @@ python scripts/run_benchmark_evaluation.py \
   --device cuda
 ~~~
 
-评估入口会在运行前检查完整数据划分。对部分发布数据进行指定场景诊断时，可运行：
+论文评估入口会在运行前检查完整数据划分。对部分发布数据进行指定场景诊断时，可运行：
 
 ~~~bash
 python -m voln_uav.cli.eval_airsim \
@@ -216,9 +210,9 @@ python -m voln_uav.cli.eval_airsim \
 
 每次运行都会生成 `scene_coverage.json`。使用 `--strict-scenes` 可以在请求的场景缺失时直接终止。
 
-## 早期 arXiv 版本的结果与一致性检查
+## 实验结果与一致性检查
 
-`configs/experiment_results.yaml` 保存 arXiv 预印本中的实验数据。闭环运行日志与该表格分开对比，并汇总到 `run_coverage.json`。
+`configs/experiment_results.yaml` 保存论文中报告数值的机器可读版本。闭环运行日志与该表格分开对比，并汇总到 `run_coverage.json`。
 
 仓库中的实验结果不仅包含 YAML，还包括规范化 JSON、长表与宽表 CSV、Markdown 表格、PNG/PDF 图表、运行覆盖率以及逐指标对比文件：
 
@@ -247,7 +241,7 @@ python scripts/compile_experiment_results.py \
   --output-dir results/experiments
 ~~~
 
-对比已有闭环运行结果和预印本表格：
+对比已有闭环运行结果和论文表格：
 
 ~~~bash
 python scripts/compile_experiment_results.py \
@@ -258,6 +252,10 @@ python scripts/compile_experiment_results.py \
 ~~~
 
 缺失的运行目录会在 `run_coverage.json` 中标记为 `skipped_missing`。发布验证时可使用 `--strict-runs`，要求所有方法与数据划分的运行结果完整存在。
+
+| Test-Unseen SR | Test-Unseen nDTW |
+|---|---|
+| ![Test-Unseen SR](results/experiments/figures/test_unseen_sr.png) | ![Test-Unseen nDTW](results/experiments/figures/test_unseen_ndtw.png) |
 
 ## 仓库结构
 
@@ -281,12 +279,15 @@ docs/             项目主页、演示与基线文档
 如果本工作对你有所帮助，欢迎引用我们的论文：
 
 ~~~bibtex
-@inproceedings{lou2027voln,
-  title     = {{VoLN}: Vision-Only Long-Horizon Navigation---Paradigm, Benchmark, and Method},
-  author    = {Lou, Jiabin and Wang, Haopeng and Wang, Yuanshuai and Liu, Xinyu and Lv, Xuxin and Guo, Yuxin and Huang, Lei and Shi, Rongye and Wu, Wenjun},
-  booktitle = {International Conference on Learning Representations},
-  year      = {2027},
-  url       = {https://openreview.net/forum?id=zExAi2JK6f}
+@article{lou2026voln,
+  title  = {VoLN: Vision-Only Long-Horizon Navigation---Paradigm, Benchmark, and Method},
+  author = {Lou, Jiabin and Wang, Haopeng and Wang, Yuanshuai and Liu, Xinyu and Lv, Xuxin and Guo, Yuxin and Huang, Lei and Shi, Rongye and Wu, Wenjun},
+  journal = {arXiv preprint arXiv:2607.21400},
+  year   = {2026},
+  eprint = {2607.21400},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url    = {https://arxiv.org/abs/2607.21400}
 }
 ~~~
 
