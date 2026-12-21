@@ -4,10 +4,14 @@
 
 # VoLN：纯视觉长程导航——范式、基准与方法
 
+<p align="center"><a href="https://openreview.net/forum?id=zExAi2JK6f"><strong>ICLR 2027</strong></a></p>
+
 <p align="center">
   <a href="https://admire-ljb.github.io/VoLN-UAV/">🌐 <strong>项目主页</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://arxiv.org/pdf/2607.21400">📄 <strong>论文</strong></a>
+  <a href="https://openreview.net/pdf?id=zExAi2JK6f">📄 <strong>论文</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://arxiv.org/abs/2607.21400"><strong>arXiv</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://huggingface.co/datasets/Louj/VoLN-UAV-dataset">🤗 <strong>数据集</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -31,7 +35,7 @@
 
 ## 复现范围
 
-本 README 面向 VoLN 训练与评估代码的复现。方法概览、主要结果、数据集可视化、定性案例以及仿真与真机视频请访问[项目主页](https://admire-ljb.github.io/VoLN-UAV/)。
+本指南介绍如何用仓库中的代码复现 [arXiv 预印本](https://arxiv.org/abs/2607.21400) 的实验。方法概览、主要结果、数据集可视化、定性案例以及仿真与真机视频请访问[项目主页](https://admire-ljb.github.io/VoLN-UAV/)。
 
 本仓库包含：
 
@@ -212,7 +216,7 @@ python -m voln_uav.cli.eval_airsim \
 
 ## 实验结果与一致性检查
 
-`configs/experiment_results.yaml` 保存论文中报告数值的机器可读版本。闭环运行日志与该表格分开对比，并汇总到 `run_coverage.json`。
+`configs/experiment_results.yaml` 保存 arXiv 预印本中的实验数据。闭环运行日志与该表格分开对比，并汇总到 `run_coverage.json`。
 
 仓库中的实验结果不仅包含 YAML，还包括规范化 JSON、长表与宽表 CSV、Markdown 表格、PNG/PDF 图表、运行覆盖率以及逐指标对比文件：
 
@@ -279,15 +283,12 @@ docs/             项目主页、演示与基线文档
 如果本工作对你有所帮助，欢迎引用我们的论文：
 
 ~~~bibtex
-@article{lou2026voln,
-  title  = {VoLN: Vision-Only Long-Horizon Navigation---Paradigm, Benchmark, and Method},
-  author = {Lou, Jiabin and Wang, Haopeng and Wang, Yuanshuai and Liu, Xinyu and Lv, Xuxin and Guo, Yuxin and Huang, Lei and Shi, Rongye and Wu, Wenjun},
-  journal = {arXiv preprint arXiv:2607.21400},
-  year   = {2026},
-  eprint = {2607.21400},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.RO},
-  url    = {https://arxiv.org/abs/2607.21400}
+@inproceedings{lou2027voln,
+  title     = {{VoLN}: Vision-Only Long-Horizon Navigation---Paradigm, Benchmark, and Method},
+  author    = {Lou, Jiabin and Wang, Haopeng and Wang, Yuanshuai and Liu, Xinyu and Lv, Xuxin and Guo, Yuxin and Huang, Lei and Shi, Rongye and Wu, Wenjun},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=zExAi2JK6f}
 }
 ~~~
 
