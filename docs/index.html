@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Project page for VoLN: Vision-Only Long-Horizon Navigation—Paradigm, Benchmark, and Method; the VoLN-UAV benchmark; and VoLN-MLLM.">
+  <meta name="description" content="VoLN at ICLR 2027. Explore the VoLN-UAV benchmark, VoLN-MLLM, flight demonstrations, and code for vision-only long-horizon navigation.">
   <meta name="author" content="Jiabin Lou, Haopeng Wang, Yuanshuai Wang, Xinyu Liu, Xuxin Lv, Yuxin Guo, Lei Huang, Rongye Shi, Wenjun Wu">
-  <title>VoLN: Vision-Only Long-Horizon Navigation—Paradigm, Benchmark, and Method</title>
+  <title>VoLN · ICLR 2027 | Vision-Only Long-Horizon Navigation—Paradigm, Benchmark, and Method</title>
   <style>
     :root {
       --text: #363636;
@@ -50,6 +50,8 @@
       text-align: center;
     }
 
+    .venue a { color: inherit; }
+
     .venue {
       margin: 0 0 8px;
       color: var(--accent);
@@ -78,11 +80,11 @@
     .paper-long-title {
       display: block;
       margin-top: 7px;
-      font-size: 0.78em;
+      font-size: clamp(26px, 2.65vw, 31px);
       font-weight: 600;
       line-height: 1.28;
       letter-spacing: -0.01em;
-      white-space: nowrap;
+      text-wrap: balance;
     }
 
     .publication-authors {
@@ -402,7 +404,6 @@
       .publication-title { font-size: 32px; }
       .paper-long-title {
         font-size: 0.82em;
-        white-space: normal;
       }
       .publication-authors { font-size: 17px; }
       .author-row { gap: 5px 16px; }
@@ -422,7 +423,7 @@
 <body>
   <header class="publication-header">
     <div class="container-wide">
-      <p class="venue">Preprint · 2026</p>
+      <p class="venue"><a href="https://openreview.net/forum?id=zExAi2JK6f" aria-label="ICLR 2027 on OpenReview">ICLR 2027</a></p>
       <h1 class="publication-title">
         <span class="paper-name">VoLN</span>
         <span class="paper-long-title">Vision-Only Long-Horizon Navigation—Paradigm, Benchmark, and Method</span>
@@ -447,7 +448,8 @@
       <p class="publication-note"><sup>*</sup> Corresponding author</p>
 
       <div class="publication-links" aria-label="Project resources">
-        <a class="publication-link" href="https://arxiv.org/pdf/2607.21400">Paper</a>
+        <a class="publication-link" href="https://openreview.net/pdf?id=zExAi2JK6f">Paper</a>
+        <a class="publication-link" href="https://arxiv.org/abs/2607.21400">arXiv</a>
         <a class="publication-link" href="https://github.com/Admire-ljb/VoLN-UAV">Code</a>
         <a class="publication-link" href="https://huggingface.co/datasets/Louj/VoLN-UAV-dataset">Dataset</a>
         <a class="publication-link" href="https://huggingface.co/datasets/Louj/VoLN-UAV-ENV">Environments</a>
@@ -468,6 +470,7 @@
     <section class="section soft" id="abstract">
       <div class="container">
         <h2 class="section-title">Abstract</h2>
+        <p class="section-lead">This page summarizes the <a href="https://arxiv.org/abs/2607.21400">arXiv preprint</a>. See the <a href="https://openreview.net/forum?id=zExAi2JK6f">ICLR 2027 paper</a> for the revised method and results.</p>
         <p class="abstract-text">
           Vision-and-Language Navigation (VLN) enables embodied agents to follow natural-language instructions. However, route-level instructions commonly encode spatial priors, such as orientation, distance, and layout, that are not explicitly available from onboard sensing at deployment in open, GPS-denied environments. Benchmark performance under such interfaces therefore jointly reflects visual navigation ability and the use of instruction-derived route structure, making perception-driven navigation difficult to isolate. To separate these factors, we propose Vision-Only Long-Horizon Navigation (VoLN), a task formulation in which goal views specify the destination and route-relevant guidance is presented as locally observable in-scene semantic beacons. During execution, the interface provides no externally supplied episode-level text, global maps, GPS, or shortest-path information. We instantiate VoLN for aerial navigation and introduce VoLN-UAV, a benchmark that combines long-horizon goal-directed flight, continuous 3D motion, large viewpoint changes, and context-dependent beacon selection. As an initial method, VoLN-MLLM aligns self-supervised visual features with a structured semantic space and predicts short-horizon waypoint segments from observation history, goal views, retrieved visual-semantic tokens, and proprioception. On Test-Unseen, it achieves success rates of 7.4%, 4.5%, and 1.8% on Easy, Normal, and Hard episodes, respectively. These results provide an initial evaluation of VoLN and reveal substantial remaining challenges in long-horizon evidence integration, cross-view goal matching, and closed-loop stability.
         </p>
@@ -577,7 +580,7 @@
             </tbody>
           </table>
         </div>
-        <p class="table-note">Values are ordered as Easy / Normal / Hard and follow the current manuscript.</p>
+        <p class="table-note">Results from the arXiv preprint, ordered by difficulty (Easy / Normal / Hard).</p>
       </div>
     </section>
 
@@ -639,15 +642,12 @@
         <h2 class="section-title">BibTeX</h2>
         <p class="section-lead">If you find this work helpful, please consider citing our paper.</p>
         <div class="bibtex-wrap">
-          <pre id="bibtex-code">@article{lou2026voln,
-  title  = {VoLN: Vision-Only Long-Horizon Navigation---Paradigm, Benchmark, and Method},
-  author = {Lou, Jiabin and Wang, Haopeng and Wang, Yuanshuai and Liu, Xinyu and Lv, Xuxin and Guo, Yuxin and Huang, Lei and Shi, Rongye and Wu, Wenjun},
-  journal = {arXiv preprint arXiv:2607.21400},
-  year   = {2026},
-  eprint = {2607.21400},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.RO},
-  url    = {https://arxiv.org/abs/2607.21400}
+          <pre id="bibtex-code">@inproceedings{lou2027voln,
+  title     = {{VoLN}: Vision-Only Long-Horizon Navigation---Paradigm, Benchmark, and Method},
+  author    = {Lou, Jiabin and Wang, Haopeng and Wang, Yuanshuai and Liu, Xinyu and Lv, Xuxin and Guo, Yuxin and Huang, Lei and Shi, Rongye and Wu, Wenjun},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=zExAi2JK6f}
 }</pre>
           <button class="copy-button" id="copy-bibtex" type="button">Copy</button>
         </div>

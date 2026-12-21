@@ -4,10 +4,14 @@
 
 # VoLN: Vision-Only Long-Horizon Navigation—Paradigm, Benchmark, and Method
 
+<p align="center"><a href="https://openreview.net/forum?id=zExAi2JK6f"><strong>ICLR 2027</strong></a></p>
+
 <p align="center">
   <a href="https://admire-ljb.github.io/VoLN-UAV/">🌐 <strong>Project Page</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://arxiv.org/pdf/2607.21400">📄 <strong>Paper</strong></a>
+  <a href="https://openreview.net/pdf?id=zExAi2JK6f">📄 <strong>Paper</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://arxiv.org/abs/2607.21400"><strong>arXiv</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://huggingface.co/datasets/Louj/VoLN-UAV-dataset">🤗 <strong>Dataset</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -31,7 +35,7 @@
 
 ## Reproduction Scope
 
-This README is the reproducibility guide for the released VoLN training and evaluation code. For the method overview, headline results, dataset visualizations, qualitative cases, and simulation/real-world videos, visit the [project page](https://admire-ljb.github.io/VoLN-UAV/).
+This guide covers the training and evaluation code for the [arXiv preprint](https://arxiv.org/abs/2607.21400). For the method overview, headline results, dataset visualizations, qualitative cases, and simulation/real-world videos, visit the [project page](https://admire-ljb.github.io/VoLN-UAV/).
 
 The repository covers:
 
@@ -271,7 +275,7 @@ requested scene.
 ## Experimental Results and Consistency Checks
 
 `configs/experiment_results.yaml` is the machine-readable source for the numbers
-reported in the paper. Generated closed-loop logs are compared with this table
+reported in the arXiv preprint. Generated closed-loop logs are compared with this table
 and summarized separately in `run_coverage.json`.
 
 The committed result package is not limited to YAML. It includes normalized
@@ -343,15 +347,12 @@ docs/             Project page, demonstrations, and baseline documentation
 If you find this work helpful, please consider citing our paper:
 
 ~~~bibtex
-@article{lou2026voln,
-  title  = {VoLN: Vision-Only Long-Horizon Navigation---Paradigm, Benchmark, and Method},
-  author = {Lou, Jiabin and Wang, Haopeng and Wang, Yuanshuai and Liu, Xinyu and Lv, Xuxin and Guo, Yuxin and Huang, Lei and Shi, Rongye and Wu, Wenjun},
-  journal = {arXiv preprint arXiv:2607.21400},
-  year   = {2026},
-  eprint = {2607.21400},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.RO},
-  url    = {https://arxiv.org/abs/2607.21400}
+@inproceedings{lou2027voln,
+  title     = {{VoLN}: Vision-Only Long-Horizon Navigation---Paradigm, Benchmark, and Method},
+  author    = {Lou, Jiabin and Wang, Haopeng and Wang, Yuanshuai and Liu, Xinyu and Lv, Xuxin and Guo, Yuxin and Huang, Lei and Shi, Rongye and Wu, Wenjun},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=zExAi2JK6f}
 }
 ~~~
 
